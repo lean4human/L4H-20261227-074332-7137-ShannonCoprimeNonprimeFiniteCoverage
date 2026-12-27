@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-074332-7137-ShannonCoprimeNonprimeFiniteCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "dd1d436ce3dec7a8e2200f427f5e7748ff0b263ba132d0536b211fc50318bef0",
+      "source": {
+        "revision": "2e400ce2910c4782020ae53c0c32c7b7824d2f47",
+        "path": "README.md",
+        "sha256": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five through seven, first clause of the second comment, finite coverage.",
+        "prior_credit": "Scott R. Shannon reported the finite range on February 21, 2026 and supplied the table of ten thousand terms."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive even integer $k<12658$ there is an index $1\\le n\\le10000$ with $a(n)=k$.",
+          "title": "Positive even numbers below 12658 in the first ten thousand terms of Shannon’s sequence",
+          "value": "Check the stated coverage of positive even integers in the first ten thousand choices."
+        },
+        "zh": {
+          "statement": "对每个小于 $12658$ 的正偶数 $k$，存在下标 $1\\le n\\le10000$ 使 $a(n)=k$。",
+          "title": "Shannon 数列前一万项中小于 12658 的正偶数",
+          "value": "核对前一万次选取是否覆盖原文指定范围内的所有正偶数。"
+        }
+      }
+    }
+  }
 }
