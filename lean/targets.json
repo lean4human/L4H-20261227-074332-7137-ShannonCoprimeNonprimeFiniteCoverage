@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "dd1d436ce3dec7a8e2200f427f5e7748ff0b263ba132d0536b211fc50318bef0",
-      "source": {
-        "revision": "2e400ce2910c4782020ae53c0c32c7b7824d2f47",
-        "path": "README.md",
-        "sha256": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five through seven, first clause of the second comment, finite coverage.",
-        "prior_credit": "Scott R. Shannon reported the finite range on February 21, 2026 and supplied the table of ten thousand terms."
-      },
       "reading": {
         "en": {
           "statement": "For every positive even integer $k<12658$ there is an index $1\\le n\\le10000$ with $a(n)=k$.",
@@ -35,7 +23,43 @@
           "title": "Shannon 数列前一万项中小于 12658 的正偶数",
           "value": "核对前一万次选取是否覆盖原文指定范围内的所有正偶数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The value bound is strict. The index bound includes the ten thousandth term. The value zero is excluded.",
+        "correspondence": {
+          "conclusion": "Every positive even number less than twelve thousand six hundred and fifty-eight appears in the first ten thousand terms.",
+          "correspondence": "Reversal of the list preserves sum, product and membership. Eight works at the second step. For any later prefix let a prime exceed its sum plus its product plus two. Subtract the sum from the square of this prime to obtain an unused candidate larger than every earlier term. The new sum is a prime square. Neither the old product nor the candidate is divisible by this prime. The new product is composite since both factors exceed one. Thus eligible choices exist. The infimum selects their least member. A positive prefix always has a head, so the default zero is never queried. An existential index in the first ten thousand witnesses the occurrence of each positive even value below the cutoff. There is no assertion about the cutoff itself.",
+          "definitions": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+          "hypotheses": "Set $a(1)=1$ and for $j\\ge1$ write\n$$S_j=\\sum_{i=1}^j a(i),\\qquad P_j=\\prod_{i=1}^j a(i).$$\nFor each $n\\ge2$, take $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that\n$$\\gcd(S_{n-1}+k,P_{n-1}k)=1$$\nand neither $S_{n-1}+k$ nor $P_{n-1}k$ is prime. Both quantities include the candidate. The search ranges over all unused positive integers.",
+          "reviewer": "site-review-lXRDVAcm2jvjvZiv5nvvREiJr7bZeGujlWcmnI6uxis",
+          "scope": "The value bound is strict. The index bound includes the ten thousandth term. The value zero is excluded.",
+          "source_statement": "For every positive even integer $k<12658$ there is an index $1\\le n\\le10000$ with $a(n)=k$."
+        },
+        "dependencies": "Natural numbers, finite lists, addition, membership, recursion, multiplication, gcd, primality, parity, existence of arbitrarily large primes and the infimum of a nonempty set of natural numbers.",
+        "domains": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+        "evidence": {
+          "audit_sha256": "522c393fede03322f2a0bb045f917b3329c70c944c44b0b2a27e4398b876a403",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1915d46e99f12a5aefe4c46f14e369894e1bfdf09d1463b50b792d44474aa1f0"
+        },
+        "nonvacuity": "Two and twelve thousand six hundred and fifty-six are the first and last required values. The last required occurrence in the checked table is at index nine thousand nine hundred and seventeen.",
+        "preparer": "site-publication-2e400ce2910c4782020ae53c0c32c7b7824d2f47",
+        "reviewer": "site-review-lXRDVAcm2jvjvZiv5nvvREiJr7bZeGujlWcmnI6uxis",
+        "source_sha256": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca",
+        "target_digest": "dd1d436ce3dec7a8e2200f427f5e7748ff0b263ba132d0536b211fc50318bef0"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five through seven, first clause of the second comment, finite coverage.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon reported the finite range on February 21, 2026 and supplied the table of ten thousand terms.",
+        "revision": "2e400ce2910c4782020ae53c0c32c7b7824d2f47",
+        "sha256": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca"
+      },
+      "state": "ready",
+      "target_digest": "dd1d436ce3dec7a8e2200f427f5e7748ff0b263ba132d0536b211fc50318bef0"
     }
   }
 }

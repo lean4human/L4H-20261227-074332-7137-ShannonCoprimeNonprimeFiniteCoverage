@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 1",
+      "id": "seed",
+      "lean_fragment": "| 1 => [1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest unused number",
+      "id": "minimum",
+      "lean_fragment": "sInf {k : ℕ | 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unused number",
+      "id": "unused",
+      "lean_fragment": "k ∉ xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) + ... + a(n)",
+      "id": "sum",
+      "lean_fragment": "xs.sum + k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) * ... * a(n)",
+      "id": "product",
+      "lean_fragment": "xs.prod * k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is coprime to the product",
+      "id": "coprime",
+      "lean_fragment": "Nat.Coprime (xs.sum + k) (xs.prod * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both the sum and product are nonprime",
+      "id": "nonprime",
+      "lean_fragment": "¬ Nat.Prime (xs.sum + k) ∧ ¬ Nat.Prime (xs.prod * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for n > 1",
+      "id": "update",
+      "lean_fragment": "shannonNext xs :: xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all even numbers",
+      "id": "even",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "less than 12658",
+      "id": "bound",
+      "lean_fragment": "k < 12658",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "first 10000 terms",
+      "id": "index",
+      "lean_fragment": "∃ n : ℕ, 1 ≤ n ∧ n ≤ 10000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "appear",
+      "id": "occurs",
+      "lean_fragment": "shannonTerm n = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2e400ce2910c4782020ae53c0c32c7b7824d2f47",
+  "reading": {
+    "en": {
+      "contribution": "Check the stated coverage of positive even integers in the first ten thousand choices.",
+      "credit": "Scott R. Shannon reported the finite range on February 21, 2026 and supplied the table of ten thousand terms.",
+      "motivation": "The positive even number twelve thousand and ninety-four first appears near the end of the table. Checking just the largest required value could miss an earlier gap.",
+      "statement": "For every positive even integer $k<12658$ there is an index $1\\le n\\le10000$ with $a(n)=k$.",
+      "title": "Positive even numbers below 12658 in the first ten thousand terms of Shannon’s sequence"
+    },
+    "zh": {
+      "contribution": "核对前一万次选取是否覆盖原文指定范围内的所有正偶数。",
+      "credit": "Scott R. Shannon 于 2026 年 2 月 21 日报告了这个有限范围，并提供一万项的数表。",
+      "motivation": "正偶数一万二千零九十四在数表接近末尾时才出现。只查规定范围内最大的偶数，可能漏掉更小的数。",
+      "statement": "对每个小于 $12658$ 的正偶数 $k$，存在下标 $1\\le n\\le10000$ 使 $a(n)=k$。",
+      "title": "Shannon 数列前一万项中小于 12658 的正偶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-074332-7137-ShannonCoprimeNonprimeFiniteCoverage",
+  "review_scope": {
+    "boundary_cases": "The value bound is strict. The index bound includes the ten thousandth term. The value zero is excluded.",
+    "correspondence": {
+      "conclusion": "Every positive even number less than twelve thousand six hundred and fifty-eight appears in the first ten thousand terms.",
+      "correspondence": "Reversal of the list preserves sum, product and membership. Eight works at the second step. For any later prefix let a prime exceed its sum plus its product plus two. Subtract the sum from the square of this prime to obtain an unused candidate larger than every earlier term. The new sum is a prime square. Neither the old product nor the candidate is divisible by this prime. The new product is composite since both factors exceed one. Thus eligible choices exist. The infimum selects their least member. A positive prefix always has a head, so the default zero is never queried. An existential index in the first ten thousand witnesses the occurrence of each positive even value below the cutoff. There is no assertion about the cutoff itself.",
+      "definitions": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+      "hypotheses": "Set $a(1)=1$ and for $j\\ge1$ write\n$$S_j=\\sum_{i=1}^j a(i),\\qquad P_j=\\prod_{i=1}^j a(i).$$\nFor each $n\\ge2$, take $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that\n$$\\gcd(S_{n-1}+k,P_{n-1}k)=1$$\nand neither $S_{n-1}+k$ nor $P_{n-1}k$ is prime. Both quantities include the candidate. The search ranges over all unused positive integers.",
+      "reviewer": "site-review-lXRDVAcm2jvjvZiv5nvvREiJr7bZeGujlWcmnI6uxis",
+      "scope": "The value bound is strict. The index bound includes the ten thousandth term. The value zero is excluded.",
+      "source_statement": "For every positive even integer $k<12658$ there is an index $1\\le n\\le10000$ with $a(n)=k$."
+    },
+    "dependencies": "Natural numbers, finite lists, addition, membership, recursion, multiplication, gcd, primality, parity, existence of arbitrarily large primes and the infimum of a nonempty set of natural numbers.",
+    "domains": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+    "nonvacuity": "Two and twelve thousand six hundred and fifty-six are the first and last required values. The last required occurrence in the checked table is at index nine thousand nine hundred and seventeen.",
+    "preparer": "site-publication-2e400ce2910c4782020ae53c0c32c7b7824d2f47",
+    "reviewer": "site-review-lXRDVAcm2jvjvZiv5nvvREiJr7bZeGujlWcmnI6uxis",
+    "source_sha256": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca",
+    "target_digest": "dd1d436ce3dec7a8e2200f427f5e7748ff0b263ba132d0536b211fc50318bef0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five through seven, first clause of the second comment, finite coverage.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon reported the finite range on February 21, 2026 and supplied the table of ten thousand terms.",
+    "revision": "2e400ce2910c4782020ae53c0c32c7b7824d2f47",
+    "sha256": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca"
+  },
+  "source_digest": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca",
+  "sources": {
+    "README.md": {
+      "sha256": "423cf4e47c4021dc01dcd32ba9d327cb3fd8a7f9a190c9e3a8d374b5fbefd3ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Order.Lattice.Nat\n\nnoncomputable def shannonNext (xs : List ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ k ∉ xs ∧\n    Nat.Coprime (xs.sum + k) (xs.prod * k) ∧\n    ¬ Nat.Prime (xs.sum + k) ∧ ¬ Nat.Prime (xs.prod * k)}\n\nnoncomputable def shannonPrefix : ℕ → List ℕ\n  | 0 => []\n  | 1 => [1]\n  | n + 2 =>\n    let xs := shannonPrefix (n + 1)\n    shannonNext xs :: xs\n\nnoncomputable def shannonTerm (n : ℕ) : ℕ :=\n  (shannonPrefix n).headD 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → k % 2 = 0 → k < 12658 →\n    ∃ n : ℕ, 1 ≤ n ∧ n ≤ 10000 ∧ shannonTerm n = k\n",
+    "state": "preparing",
+    "target_digest": "dd1d436ce3dec7a8e2200f427f5e7748ff0b263ba132d0536b211fc50318bef0"
+  },
+  "target_id": "proposition"
+}
